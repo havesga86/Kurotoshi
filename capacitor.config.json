@@ -1,0 +1,6 @@
+{
+  "appId": "com.kurotoshi.game",
+  "appName": "Kurotoshi",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
