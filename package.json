@@ -1,6 +1,6 @@
 {
   "name": "kurotoshi",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Kurotoshi: juego de crianza de mascotas virtuales (HTML + Android con Capacitor)",
   "private": true,
   "scripts": {
