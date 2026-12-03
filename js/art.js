@@ -109,7 +109,7 @@ function art(p, m, sc) {
     mo = `<path d='M86 ${fy + 12} Q100 ${fy + 38} 114 ${fy + 12}Z' fill='#b8324f' stroke='${D}' stroke-width='2.5' stroke-linejoin='round'/><path d='M96 ${fy + 22} q4 14 12 6 q0 -8 -4 -8Z' fill='#ff8aa8'/>`;
   }
   const nose = `<ellipse cx="100" cy="${fy + 8}" rx="4.5" ry="3.2" fill="#d9627f"/>`;
-  return `<svg class="pet m-${m}" viewBox="0 0 200 200"><defs><radialGradient id="${u}g" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="${LT}"/><stop offset=".45" stop-color="${B}"/><stop offset="1" stop-color="${DK}"/></radialGradient><filter id="${u}o" filterUnits="userSpaceOnUse" x="-30" y="-50" width="260" height="280"><feMorphology in="SourceAlpha" operator="dilate" radius="3.2" result="d"/><feFlood flood-color="#4a2a63"/><feComposite in2="d" operator="in" result="ol"/><feMerge><feMergeNode in="ol"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g transform="translate(100 190) scale(${sc}) translate(-100 -190)"><g class="br"><g filter="url(#${u}o)">${s}</g>${d}${nose}${e}${mo}${acc(sc, t, 132, rx, ry)}</g></g></svg>`;
+  return `<svg class="pet m-${m}" viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet"><defs><radialGradient id="${u}g" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="${LT}"/><stop offset=".45" stop-color="${B}"/><stop offset="1" stop-color="${DK}"/></radialGradient></defs><g transform="translate(100 190) scale(${sc}) translate(-100 -190)"><g class="br">${outline(s)}${s}${d}${nose}${e}${mo}${acc(sc, t, 132, rx, ry)}</g></g></svg>`;
 }
 
 function grave() {
@@ -121,12 +121,13 @@ function eggArt(p) {
   const u = "g" + (window.U = (window.U || 0) + 1),
     ph = G ? Math.min(3, (G.age / 5) | 0) : 0,
     C = ["M70 80 l10 12 -8 10 12 10", "M126 70 l-8 14 10 8 -6 12", "M96 150 l8 -12 10 10 -6 10"].slice(0, ph);
-  return `<svg class='pet eg e${ph}' viewBox='0 0 200 200'><defs><radialGradient id='${u}' cx='.35' cy='.28' r='.85'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#fff6e6'/><stop offset='1' stop-color='${mx(p.body, "#8a6a5a", 0.25)}'/></radialGradient><radialGradient id='${u}l'><stop offset='0' stop-color='#fff7a0'/><stop offset='1' stop-color='#ffd34e' stop-opacity='0'/></radialGradient></defs>${ph ? `<ellipse class='gl' cx='100' cy='120' rx='${70 + ph * 12}' ry='${84 + ph * 12}' fill='url(#${u}l)'/>` : ""}<g class='br'><ellipse cx='100' cy='122' rx='54' ry='68' fill='url(#${u})' stroke='rgba(70,30,90,.4)' stroke-width='2.6'/><circle cx='78' cy='96' r='10' fill='${p.body}' opacity='.85'/><circle cx='118' cy='128' r='13' fill='${p.sec}' opacity='.85'/><circle cx='86' cy='156' r='8' fill='${p.body}' opacity='.85'/><ellipse cx='78' cy='70' rx='10' ry='16' fill='#fff' opacity='.7' transform='rotate(25 78 70)'/>${C.map((c) => `<path d='${c}' stroke='#fff3a0' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='${c}' stroke='#5a3a2a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/>`).join("")}</g></svg>`;
+  return `<svg class='pet eg e${ph}' viewBox='0 0 200 200' preserveAspectRatio='xMidYMax meet'><defs><radialGradient id='${u}' cx='.35' cy='.28' r='.85'><stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#fff6e6'/><stop offset='1' stop-color='${mx(p.body, "#8a6a5a", 0.25)}'/></radialGradient><radialGradient id='${u}l'><stop offset='0' stop-color='#fff7a0'/><stop offset='1' stop-color='#ffd34e' stop-opacity='0'/></radialGradient></defs>${ph ? `<ellipse class='gl' cx='100' cy='120' rx='${70 + ph * 12}' ry='${84 + ph * 12}' fill='url(#${u}l)'/>` : ""}<g class='br'><ellipse cx='100' cy='122' rx='54' ry='68' fill='url(#${u})' stroke='rgba(70,30,90,.4)' stroke-width='2.6'/><circle cx='78' cy='96' r='10' fill='${p.body}' opacity='.85'/><circle cx='118' cy='128' r='13' fill='${p.sec}' opacity='.85'/><circle cx='86' cy='156' r='8' fill='${p.body}' opacity='.85'/><ellipse cx='78' cy='70' rx='10' ry='16' fill='#fff' opacity='.7' transform='rotate(25 78 70)'/>${C.map((c) => `<path d='${c}' stroke='#fff3a0' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='${c}' stroke='#5a3a2a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/>`).join("")}</g></svg>`;
 }
 
 function shw() {
   const st = $("#stage"),
     s = Math.min(st.clientWidth || 416, (st.clientHeight || 300) - 30) / 200;
+  st.style.setProperty("--sb", 21 + 10 * s + "px");
   st.style.setProperty("--sw", (st.clientWidth || 416) + "px");
   st.style.setProperty("--k", Math.min(1.7, Math.max(1, Math.min((st.clientWidth || 416) / 416, (st.clientHeight || 300) / 300))));
   if (G.stage == 0) return Math.round(89 * s);
@@ -153,4 +154,13 @@ function tufts() {
     s += `<i class='fl' style='left:${x}%;height:${h}px;--c:${c};animation-duration:${3.4 + i * 0.5}s;animation-delay:${-i * 0.9}s'></i>`;
   });
   return s;
+}
+
+/* Contorno unido de la silueta: se dibuja primero toda la figura en oscuro con trazo grueso y luego encima el relleno.
+   Es mucho más ligero que un filtro SVG (feMorphology), que se re-calculaba en cada cuadro de la animación. */
+function outline(str) {
+  const OL = "#4a2a63";
+  return str
+    .replace(/stroke="[^"]*" stroke-width="15"/g, `stroke="${OL}" stroke-width="21.4"`)
+    .replace(/fill="(?!none)[^"]*"/g, `fill="${OL}" stroke="${OL}" stroke-width="6.4" stroke-linejoin="round"`);
 }

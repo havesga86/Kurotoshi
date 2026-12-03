@@ -42,3 +42,19 @@ function pas(c) {
   };
   return "#" + [f(0), f(8), f(4)].map((v) => v.toString(16).padStart(2, "0")).join("");
 }
+
+/* Evita reescribir el DOM cuando el HTML no cambió (menos trabajo de layout y animaciones que no se reinician) */
+function cachedHTML(el) {
+  const d = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  let last = "";
+  Object.defineProperty(el, "innerHTML", {
+    get() {
+      return d.get.call(this);
+    },
+    set(v) {
+      if (v === last && this.firstChild) return;
+      last = v;
+      d.set.call(this, v);
+    },
+  });
+}

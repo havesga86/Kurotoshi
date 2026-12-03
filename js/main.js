@@ -61,11 +61,25 @@ setInterval(() => {
   } else if (G.hun < 25) fx(["🍖"], 1);
 }, 3500);
 
+let pmx = 0,
+  pmy = 0,
+  pmq = 0,
+  pmk = "";
 addEventListener("pointermove", (e) => {
-  const s = $("#stage"),
-    r = s.getBoundingClientRect();
-  s.style.setProperty("--ex", Math.max(-5, Math.min(5, (e.clientX - r.left - r.width / 2) / 40)) + "px");
-  s.style.setProperty("--ey", Math.max(-3, Math.min(3, (e.clientY - r.top - r.height / 2) / 50)) + "px");
+  pmx = e.clientX;
+  pmy = e.clientY;
+  if (pmq) return;
+  pmq = requestAnimationFrame(() => {
+    pmq = 0;
+    const s = $("#stage"),
+      r = s.getBoundingClientRect(),
+      x = Math.round(Math.max(-5, Math.min(5, (pmx - r.left - r.width / 2) / 40)) * 2) / 2,
+      y = Math.round(Math.max(-3, Math.min(3, (pmy - r.top - r.height / 2) / 50)) * 2) / 2;
+    if (x + "," + y === pmk) return;
+    pmk = x + "," + y;
+    s.style.setProperty("--ex", x + "px");
+    s.style.setProperty("--ey", y + "px");
+  });
 });
 
 $("#stage").onclick = (e) => {
@@ -203,6 +217,9 @@ if (window.ResizeObserver)
       draw();
     }
   }).observe($("#stage"));
+cachedHTML($("#log"));
+cachedHTML($("#ac"));
+initPower();
 load();
 
 clock();

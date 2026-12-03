@@ -426,8 +426,11 @@ body {
   left: -12%;
 }
 @keyframes drift {
+  from {
+    transform: translateX(0);
+  }
   to {
-    left: 105%;
+    transform: translateX(calc(var(--sw, 416px) * 1.25));
   }
 }
 .st {
@@ -1751,9 +1754,13 @@ header {
 }
 
 /* ===== v0.5: fondo que sube y adaptación a tablet / PC ===== */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.75) 3px,transparent 4px),radial-gradient(circle,rgba(255,170,215,.5) 7px,transparent 8px),radial-gradient(circle,rgba(130,200,255,.5) 5px,transparent 6px);background-size:90px 90px,150px 150px,120px 120px;animation:bgm 40s linear infinite}
-@keyframes bgm{to{background-position:0 -360px,0 -600px,0 -480px}}
-@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+/* Fondo de puntitos que suben: capas animadas con transform (se mueven en la GPU, sin repintar la pantalla) */
+html::before,body::before,body::after{content:"";position:fixed;left:0;top:0;width:100%;pointer-events:none;will-change:transform}
+html::before{height:calc(100% + 360px);background-image:radial-gradient(circle,rgba(255,255,255,.75) 3px,transparent 4px);background-size:90px 90px;animation:bg1 40s linear infinite}
+body::before{height:calc(100% + 600px);background-image:radial-gradient(circle,rgba(255,170,215,.5) 7px,transparent 8px);background-size:150px 150px;animation:bg2 40s linear infinite}
+body::after{height:calc(100% + 480px);background-image:radial-gradient(circle,rgba(130,200,255,.5) 5px,transparent 6px);background-size:120px 120px;animation:bg3 40s linear infinite}
+@keyframes bg1{to{transform:translateY(-360px)}}@keyframes bg2{to{transform:translateY(-600px)}}@keyframes bg3{to{transform:translateY(-480px)}}
+@media (prefers-reduced-motion:reduce){html::before,body::before,body::after{animation:none}}
 @keyframes rmp{0%{transform:translate(-22%,0) rotate(-8deg)}10%{transform:translate(-17%,-22%) rotate(10deg)}20%{transform:translate(-10%,0) scale(1.1,.9)}30%{transform:translate(-1%,-30%) rotate(-14deg)}40%{transform:translate(8%,0) scale(1.1,.9)}50%{transform:translate(18%,-18%) rotate(12deg)}60%{transform:translate(24%,0) scale(1.1,.9)}70%{transform:translate(14%,-26%) rotate(-10deg)}80%{transform:translate(2%,0) scale(1.1,.9)}90%{transform:translate(-12%,-20%) rotate(8deg)}100%{transform:translate(-22%,0) rotate(-8deg)}}
 @keyframes shdz{0%{transform:translateX(calc(var(--sw,416px)*-.22))}10%{transform:translateX(calc(var(--sw,416px)*-.17)) scale(.7);opacity:.5}20%{transform:translateX(calc(var(--sw,416px)*-.1))}30%{transform:translateX(calc(var(--sw,416px)*-.01)) scale(.6);opacity:.4}40%{transform:translateX(calc(var(--sw,416px)*.08))}50%{transform:translateX(calc(var(--sw,416px)*.18)) scale(.7);opacity:.5}60%{transform:translateX(calc(var(--sw,416px)*.24))}70%{transform:translateX(calc(var(--sw,416px)*.14)) scale(.62);opacity:.4}80%{transform:translateX(calc(var(--sw,416px)*.02))}90%{transform:translateX(calc(var(--sw,416px)*-.12)) scale(.7);opacity:.5}100%{transform:translateX(calc(var(--sw,416px)*-.22))}}
 .stone{transform-origin:50% 100%;transform:scale(var(--k,1))}
@@ -1775,3 +1782,24 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background-im
 .acts{grid-template-columns:repeat(4,1fr);gap:6px}.acts button{font-size:0;padding:4px}.acts button b{width:40px;height:40px;font-size:22px;margin:0 auto}
 #log{margin:2px 0 4px}
 }
+
+/* ===== v0.6: todo visible en cualquier pantalla + rendimiento ===== */
+.shd{bottom:var(--sb,40px)}
+.sky,.hill,.grass,.cl{will-change:transform}
+#stage{contain:layout paint}
+@media (max-width:599px),(max-width:999px) and (orientation:portrait){
+#app{height:100vh;height:100dvh;min-height:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+#play:not([hidden]){flex:1;min-height:0}
+#stage{flex:1 1 0;min-height:140px;max-height:none}
+header{margin-bottom:0}
+.lg b{font-size:clamp(22px,4vh,32px)}.nm{font-size:clamp(17px,2.9vh,22px)}.hn{margin-bottom:clamp(3px,.8vh,8px)}
+.rg{width:clamp(36px,6.4vh,56px);height:clamp(36px,6.4vh,56px)}.rg b{width:calc(100% - 11px);height:calc(100% - 11px);font-size:clamp(16px,2.9vh,24px)}
+.gr{margin-top:clamp(4px,1vh,10px)}
+#log{margin:clamp(2px,.7vh,6px) 0 clamp(3px,.8vh,8px)}
+.acts{gap:clamp(5px,1vh,10px)}.acts button{padding:clamp(3px,.7vh,8px) 2px;font-size:clamp(10.5px,1.65vh,13px)}
+.acts button b{width:clamp(28px,4.9vh,46px);height:clamp(28px,4.9vh,46px);font-size:clamp(16px,2.8vh,26px);margin-bottom:clamp(1px,.4vh,4px);border-radius:clamp(10px,1.8vh,16px)}
+}
+
+/* ===== v0.7: ahorro de energía ===== */
+html.bg-off *,html.bg-off *::before,html.bg-off *::after,html.bg-off::before,html.bg-off body::before,html.bg-off body::after{animation-play-state:paused!important}
+html.eco::before,html.eco body::before,html.eco body::after,.eco .cl,.eco .sun,.eco .bf,.eco .ff,.eco .tf,.eco .fl,.eco .shd{animation-play-state:paused}

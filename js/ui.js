@@ -348,6 +348,7 @@ function hudEl() {
   if (!h) {
     h = document.createElement("div");
     h.id = "hud";
+    cachedHTML(h);
     $("#stage").before(h);
   }
   return h;

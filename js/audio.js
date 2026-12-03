@@ -202,7 +202,7 @@ function musicStart() {
     const sl = G && G.asleep,
       spb = sl ? 0.5 : 0.36;
     g.gain.setTargetAtTime(window.MUTE ? 0 : sl ? 0.09 : 0.16, AC.currentTime, 0.4);
-    while (next < AC.currentTime + 0.5) {
+    while (next < AC.currentTime + 1.2) {
       const s = step % 8,
         c = CH[PR[prog][bar % 4]],
         t = next;
@@ -233,5 +233,5 @@ function musicStart() {
         }
       }
     }
-  }, 150);
+  }, 400);
 }

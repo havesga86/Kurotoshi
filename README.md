@@ -33,8 +33,9 @@ Eliges un huevo, esperas a que nazca y conviertes a tu **kurotoshi** en un compa
 | 🎮 **Minijuegos** | Atrapa estrellas (el kuro se mueve con tu dedo), Los vasitos (con mezcla animada) y Canta conmigo (el kuro canta la melodía que repites). |
 | 🔊 **Sonido** | Voces tiernas sintetizadas que cambian con la edad y música de fondo generativa que casi no se repite. |
 | 🌿 **Mundo vivo** | Fondo suave de puntitos de colores que suben, día y noche, paralaje, pasto que se mece y elementos tocables. |
-| 📱🖥️ **Adaptable** | Móvil, tablet y PC, en vertical y horizontal: en pantallas anchas el escenario queda a la izquierda y los controles a la derecha. |
+| 📱🖥️ **Adaptable** | Móvil, tablet y PC, en vertical y horizontal. Todo cabe en pantalla sin desplazarse; en pantallas anchas el escenario queda a la izquierda y los controles a la derecha. |
 | 🪦 **Despedida amable** | Una lápida con su nombre y su imagen, y un mensaje que no culpa al niño. |
+| 🔋 **Ahorro de energía** | Se pausan animaciones y música cuando la app no se ve; el fondo y los detalles se calman tras 90 s sin tocar o con batería baja (≤ 20 %). |
 | 🔔 **Avisos** | Notificaciones suaves que dicen la causa, sin presionar. |
 
 ## 🚀 Jugar
@@ -69,6 +70,7 @@ js/                   Código del juego, un archivo por responsabilidad
   scan.js             Reconocimiento local del dibujo
   ui.js               Interfaz, acciones, limpieza y pistas de los anillos
   games.js            Minijuegos
+  power.js            Ahorro de energía
   main.js             Arranque y eventos
 assets/               Logo (SVG y PNG)
 LICENSE               Licencia del código (GPL-3.0)

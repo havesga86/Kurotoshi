@@ -6,6 +6,7 @@ const w=dom.window;
 const t=(n,code)=>{try{console.log('OK  ',n,w.eval(code)??'')}catch(e){console.log('FALLA',n,e&&e.message||e)}};
 t('arranque','!!document.querySelector("#sp button")');
 t('especies x formas x orejas x estados',`(()=>{let n=0;const M=['ok','happy','sad','sick','sleep','eat','strain','relief','shy','crazy'];for(const sp of SP)for(const sh of ['round','tall','wide'])for(const e of ['none','pointy','round','long','horns'])for(const m of M)for(const sc of [.6,.75,.88,1]){if(!art({...sp,shape:sh,ears:e,tail:'long',ex:'wings'},m,sc).startsWith('<svg'))throw 'x';n++}return n+' dibujos'})()`);
+t('contorno ligero (sin filtros SVG)','(()=>{const a=art(SP[3],"ok",1)+eggArt(SP[0]);return "filtro="+a.includes("<filter")+" ancla="+a.includes("xMidYMax")})()');
 t('sin sombra en svg','!art(SP[0],"ok",1).includes("cy=\\"190\\" rx")&&!eggArt(SP[0]).includes("cy=\'190\'")');
 t('huevo y ciclo de vida',`(()=>{newEgg(SP[1],'Pelu');const st=[];for(let i=0;i<4000;i++){tick(true);if(i%40==0)draw();if(!st.includes(G.stage))st.push(G.stage)}return 'etapas '+st+' vivo '+!G.dead})()`);
 t('todas las acciones',`(()=>{newEgg(SP[0],'Test');G.age=2000;G.stage=4;G.hun=50;for(const a of ['food','sweet','bath','clean','sleep','sleep','teach','med','pet','scold','praise','play'])act(a);draw();return 'ok'})()`);
@@ -18,6 +19,8 @@ t('minijuegos',`(()=>{newEgg(SP[0],'T');G.stage=3;G.age=1000;draw();games();cons
 t('tooltip de anillos','(()=>{draw();ringTip(document.querySelector(".rg"));const e=document.getElementById("tt");return e.textContent+" visible="+!e.hidden})()');
 t('tooltip al tocar el nombre','(()=>{draw();ringTip(document.querySelector(".nm"));const e=document.getElementById("tt");return e.textContent+" visible="+!e.hidden})()');
 t('dedicatoria al tocar el logo','(()=>{document.querySelector(".lg").click();const m=document.getElementById("modal");return "visible="+!m.hidden+" gaby="+m.textContent.includes("Gaby Vesga")})()');
+t('ahorro de energia','(()=>{const r=document.documentElement;PW.low=true;setPower();const a=r.classList.contains("eco");PW.low=false;PW.last=Date.now()-100000;setPower();const b=r.classList.contains("eco");document.dispatchEvent(new Event("pointerdown"));dispatchEvent(new Event("pointerdown"));const c=r.classList.contains("eco");return "bateria baja="+a+" inactivo="+b+" al tocar="+c})()');
+t('HTML sin reescrituras innecesarias','(()=>{newEgg(SP[0],"X");draw();const n=document.querySelector("#ac").firstChild;draw();return n===document.querySelector("#ac").firstChild})()');
 t('sin textos de stats','!document.getElementById("ch")&&!document.getElementById("inf")');
 t('limpiar popo: animacion','(()=>{G.poop=2;G.dig=0;draw();act("clean");return "escoba="+!!document.querySelector(".broom")+" popo.sw="+document.querySelectorAll(".poop.sw").length+" busy="+busy+" poop="+G.poop})()');
 setTimeout(()=>{t('popo limpiada tras la animacion','"poop="+G.poop+" busy="+busy+" escoba="+!!document.querySelector(".broom")');const seed=(()=>{w.eval("newEgg(SP[2],'Luna');G.stage=3;G.age=900;G.dead=true;save()");return w.localStorage.getItem('kurotoshi1')})();

@@ -28,6 +28,15 @@ Los JS son **scripts clásicos con ámbito global compartido**; el orden de carg
 ## Diseño adaptable
 Una columna en móvil vertical y tablet vertical; dos columnas (escenario a la izquierda, HUD/registro/botones a la derecha) cuando `(min-width:600px) and (orientation:landscape)` o `min-width:1000px`; en horizontal muy bajo (≤520 px de alto) los botones muestran solo iconos. Las animaciones del escenario usan `%` o la variable `--sw` (ancho del escenario) y `--k` (escala de la lápida), que calcula `shw()`. El fondo que sube son puntitos de colores en `body::before` (animación `bgm`). `hudEl()` crea el contenedor `#hud` si no existe (necesario para el mensaje de despedida al cargar una partida terminada).
 
+## Rendimiento (importante al tocar animaciones)
+- No usar filtros SVG/CSS pesados en elementos animados (antes `feMorphology` hacía lento el juego en PC): el contorno del personaje se hace dibujando la silueta dos veces (`outline()` en `art.js`).
+- Animar solo `transform` y `opacity` (nada de `left`/`top`/`background-position`). El fondo de puntitos son tres capas con `translateY`.
+- El seguimiento del puntero está limitado a un cuadro por frame y cuantizado (`main.js`) para no repintar el SVG con cada movimiento del ratón.
+- Layout de una columna: `#app` mide `100dvh` y el escenario es el único elemento flexible; botones y anillos usan `clamp()` con `vh` para que todo quepa sin desplazarse.
+
+## Batería
+`power.js`: al ocultarse la pestaña/app se pausan todas las animaciones (`html.bg-off`) y se suspende el audio; `html.eco` pausa los detalles decorativos tras 90 s sin interacción o con batería ≤ 20 % / ahorro de datos. `cachedHTML()` evita reescribir `#log`, `#ac` y `#hud` si no cambiaron. La música se programa con 1,2 s de antelación cada 400 ms para reducir despertares del procesador. Al añadir animaciones infinitas decorativas, incluirlas en la regla `.eco` de `styles.css`.
+
 ## Flujo de trabajo
 `npm install` · `npm test` (construye `dist/` y corre la prueba de humo) · `npm run lint` · `npm run format`. Antes de entregar cambios: correr test y lint.
 
