@@ -19,3 +19,10 @@ Huevo 0–20 s · Bebé 20 s–5 min · Niño 5–15 min · Joven 15–30 min ·
 
 ## Datos guardados
 `localStorage["kurotoshi1"]` = JSON de `G`. `localStorage["kuro_mute"]` = "1" si está silenciado.
+
+
+## Módulos (js/)
+config · utils · state · sim · audio · art · scan · ui · games · main (ver `AGENTS.md`). Orden de carga fijo en `index.html`.
+
+## Escena
+Cielo, colina y pasto en capas con paralaje; sombra del personaje (`.shd`) independiente del SVG; pasto y flores con balanceo individual; lápida en CSS puro con la imagen tallada.

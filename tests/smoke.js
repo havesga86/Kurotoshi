@@ -1,0 +1,22 @@
+const {JSDOM,VirtualConsole}=require('jsdom'),fs=require('fs');
+const vc=new VirtualConsole();vc.on('jsdomError',e=>console.log('ERROR PAGINA:',e.message.slice(0,200)));
+const dom=new JSDOM(fs.readFileSync('dist/kurotoshi.html','utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',virtualConsole:vc});
+const w=dom.window;
+const t=(n,code)=>{try{console.log('OK  ',n,w.eval(code)??'')}catch(e){console.log('FALLA',n,e&&e.message||e)}};
+t('arranque','!!document.querySelector("#sp button")');
+t('especies x formas x orejas x estados',`(()=>{let n=0;const M=['ok','happy','sad','sick','sleep','eat','strain','relief','shy','crazy'];for(const sp of SP)for(const sh of ['round','tall','wide'])for(const e of ['none','pointy','round','long','horns'])for(const m of M)for(const sc of [.6,.75,.88,1]){if(!art({...sp,shape:sh,ears:e,tail:'long',ex:'wings'},m,sc).startsWith('<svg'))throw 'x';n++}return n+' dibujos'})()`);
+t('sin sombra en svg','!art(SP[0],"ok",1).includes("cy=\\"190\\" rx")&&!eggArt(SP[0]).includes("cy=\'190\'")');
+t('huevo y ciclo de vida',`(()=>{newEgg(SP[1],'Pelu');const st=[];for(let i=0;i<4000;i++){tick(true);if(i%40==0)draw();if(!st.includes(G.stage))st.push(G.stage)}return 'etapas '+st+' vivo '+!G.dead})()`);
+t('todas las acciones',`(()=>{newEgg(SP[0],'Test');G.age=2000;G.stage=4;G.hun=50;for(const a of ['food','sweet','bath','clean','sleep','sleep','teach','med','pet','scold','praise','play'])act(a);draw();return 'ok'})()`);
+t('estados popo/travesura',`(()=>{G.dig=4;G.poop=0;draw();const a=mood()[1];G.poop=1;G.dig=0;draw();const b=mood()[1];setTmp('relief',3);const c=mood()[1];TM=null;G.mis=20;const d=mood()[1];G.mis=0;return [a,b,c,d].join(',')})()`);
+t('lapida y memorial estable',`(()=>{G.dead=true;draw();const h=document.querySelector('#hud').firstChild;draw();draw();const same=h===document.querySelector('#hud').firstChild;const g=grave();return 'memorial estable='+same+' lapida='+g.includes("stone")+' RIP='+g.includes("Descansa en paz")})()`);
+t('nuevo huevo tras morir','(()=>{act("new");return !!G+" / inicio visible="+!document.querySelector("#start").hidden})()');
+t('pas/mx','pas([200,100,50])+" "+mx("#000000","#ffffff",.5)');
+
+t('minijuegos',`(()=>{newEgg(SP[0],'T');G.stage=3;G.age=1000;draw();games();const a=document.querySelectorAll('#modal [data-g]').length;gStar();const s1=!!document.querySelector('#gf');quit(document.querySelector('#modal'));gCups();const s2=document.querySelectorAll('.cw').length;quit(document.querySelector('#modal'));gSimon();const s3=document.querySelectorAll('.sp').length;quit(document.querySelector('#modal'));return 'menu='+a+' estrellas='+s1+' vasos='+s2+' pads='+s3+' busy='+busy})()`);
+t('tooltip de anillos','(()=>{draw();ringTip(document.querySelector(".rg"));const e=document.getElementById("tt");return e.textContent+" visible="+!e.hidden})()');
+t('tooltip al tocar el nombre','(()=>{draw();ringTip(document.querySelector(".nm"));const e=document.getElementById("tt");return e.textContent+" visible="+!e.hidden})()');
+t('dedicatoria al tocar el logo','(()=>{document.querySelector(".lg").click();const m=document.getElementById("modal");return "visible="+!m.hidden+" gaby="+m.textContent.includes("Gaby Vesga")})()');
+t('sin textos de stats','!document.getElementById("ch")&&!document.getElementById("inf")');
+t('limpiar popo: animacion','(()=>{G.poop=2;G.dig=0;draw();act("clean");return "escoba="+!!document.querySelector(".broom")+" popo.sw="+document.querySelectorAll(".poop.sw").length+" busy="+busy+" poop="+G.poop})()');
+setTimeout(()=>{t('popo limpiada tras la animacion','"poop="+G.poop+" busy="+busy+" escoba="+!!document.querySelector(".broom")');process.exit(0)},1800);

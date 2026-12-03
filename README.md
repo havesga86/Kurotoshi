@@ -1,79 +1,123 @@
-# 🥚 Kurotoshi
+<p align="center">
+  <img src="assets/logo.svg" alt="Kurotoshi" width="520">
+</p>
 
-Juego de crianza de mascotas virtuales para niños de 5 a 10 años. Los **kurotoshis** nacen de un huevo con una personalidad secreta y hay que alimentarlos, jugar con ellos, bañarlos, educarlos y cuidarlos mientras crecen en tiempo real (acelerado). Funciona en el navegador y se puede empaquetar como APK de Android.
+<p align="center">
+  <b>Cría, cuida y juega con tu mascota de fantasía.</b><br>
+  Un juego tierno de mascotas virtuales para niños de 5 a 10 años.
+</p>
 
-> Estado: **v0.2 – prototipo jugable**. Gran parte de los últimos cambios (v0.2) se escribieron sin pruebas exhaustivas: revisa la sección *Problemas conocidos* y prueba en navegador y en móvil.
+<p align="center">
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-vanilla-ff7aa8">
+  <img alt="Sin dependencias" src="https://img.shields.io/badge/runtime-sin%20dependencias-4cc9a0">
+  <img alt="Android" src="https://img.shields.io/badge/Android-Capacitor-4aa8ff">
+  <img alt="Código" src="https://img.shields.io/badge/c%C3%B3digo-GPL--3.0-blue">
+  <img alt="Arte" src="https://img.shields.io/badge/arte-CC%20BY--NC--ND-lightgrey">
+  <img alt="Estado" src="https://img.shields.io/badge/estado-prototipo%20v0.4-ffa23a">
+</p>
 
-## Características
+---
 
-**Crianza**
-- Seis kurotoshis de fantasía: Pelusín, Gruñón, Burbi, Chispi, Lunita y Trufi.
-- Reloj en tiempo real con crecimiento acelerado: huevo (20 s) → bebé → niño (5 min) → joven (15 min) → adulto (30 min). El tiempo sigue corriendo (hasta ~15 min) si cierras la pestaña.
-- Hambre, popó, baño, sueño, enfermedad, travesuras, ánimo y salud.
-- Estadísticas y personalidad **ocultas** (apetito, juguetonería, limpieza, resistencia, inteligencia, travesura): el niño solo ve el ánimo y los indicadores visuales (anillos de colores).
-- Acciones: comer, dulce, jugar (minijuego de los vasos), bañar, limpiar, dormir, enseñar trucos, medicina, mimar, regañar, elogiar.
-- Partida guardada en el navegador (`localStorage`, clave `kurotoshi1`) y botón 🔄 para empezar de cero.
+## ✨ ¿Qué es Kurotoshi?
 
-**Animación y escena**
-- Personajes dibujados en SVG con silueta unida y contorno por filtro; respiran, parpadean, mueven orejas y cola; los ojos siguen el puntero.
-- Accesorios por etapa: brote (bebé), moño (niño), bufanda (joven), corona (adulto).
-- Estados con cara y animación propia: feliz, triste, dormido, enfermo, comiendo, **aguantando popó**, **alivio**, **apenado** (mientras la popó sin limpiar), **travesura** (salta por todo el escenario).
-- Huevo con tambaleo progresivo, grietas, luz y chispas; el bebé aparece con un saltito.
-- Fondo con paralaje, día/noche, nubes, mariposas/luciérnagas, y elementos tocables (nubes, sol, mariposas, flores).
-- Animación propia por acción y efectos de partículas.
+Eliges un huevo, esperas a que nazca y conviertes a tu **kurotoshi** en un compañero feliz: darle de comer, jugar, bañarlo, limpiarle la popó, enseñarle trucos y mandarlo a dormir. Crece en tiempo real (acelerado), cambia de ánimo y tiene una **personalidad secreta** que se descubre cuidándolo. También puedes **dibujar tu propio kurotoshi**, tomarle una foto y el juego lo convierte en mascota, todo dentro del dispositivo.
 
-**Sonido**
-- **Voces sintetizadas** (WebAudio): tono propio por kurotoshi que se vuelve más grave al madurar; sonidos para feliz, hambre, aguantando, alivio, travesura, pena y sueño.
-- **Música de fondo generativa**: acordes y melodía aleatorios (cambia de progresión y tonalidad), baja de volumen cuando duerme. Botón 🔊/🔇.
+## 🎮 Características
 
-**Final de la mascota**
-- Cuando muere: cementerio nocturno con lápida (nombre, días de vida e imagen tallada) y un mensaje que no culpa al niño y lo invita a un nuevo huevo.
+| | |
+|---|---|
+| 🥚 **Huevo y crecimiento** | Huevo con tambaleo, grietas y luz → bebé → niño → joven → adulto, con accesorios por etapa. |
+| 💗 **Cuidados** | Hambre, popó, baño, sueño, enfermedad, travesuras, ánimo y salud. Solo anillos de colores arriba: toca uno y aparece un texto breve que se va solo. Al tocar el nombre del kuro (o la barra de crecimiento) se ve su edad en días kuro y los trucos que aprendió. |
+| 😊 **Expresiones** | Feliz, triste, dormido, enfermo, aguantando, aliviado, apenado y travieso, cada uno con su animación. |
+| 🎨 **Dibuja tu Kurotoshi** | Análisis de imagen local, sin IA externa: colores, forma, orejas, cola y rasgos. La foto no sale del dispositivo. |
+| 🎮 **Minijuegos** | Atrapa estrellas (el kuro se mueve con tu dedo), Los vasitos (con mezcla animada) y Canta conmigo (el kuro canta la melodía que repites). |
+| 🔊 **Sonido** | Voces tiernas sintetizadas que cambian con la edad y música de fondo generativa que casi no se repite. |
+| 🌿 **Mundo vivo** | Día y noche, paralaje, pasto que se mece, luciérnagas y elementos tocables. |
+| 🪦 **Despedida amable** | Una lápida con su nombre y su imagen, y un mensaje que no culpa al niño. |
+| 🔔 **Avisos** | Notificaciones suaves que dicen la causa, sin presionar. |
 
-**Dibuja tu Kurotoshi (sin IA)**
-- Foto de un dibujo → análisis **local** en el dispositivo (la foto no sale de él): separa dibujo y fondo, extrae colores (k‑means) y los suaviza, y deduce forma del cuerpo, orejas, cola y rasgos (manchas, rayas, antena, mejillas). Funciona mejor con hoja blanca y buena luz. No depende de ningún servicio externo.
+## 🚀 Jugar
 
-**Notificaciones**
-- El botón 🔔 pide permiso y envía un mensaje de bienvenida amable. Los avisos nombran la causa ("tiene hambre", "hizo popó"…). En web solo llegan mientras la pestaña está abierta; para el APK hay que añadir el plugin de notificaciones locales (ver Hoja de ruta).
+- **En línea:** sube el repositorio y activa GitHub Pages (**Settings → Pages → Source: GitHub Actions**). Cada `push` a `main` publica el juego.
+- **En local:** abre `index.html` o ejecuta `npm run serve`.
+- **Un solo archivo:** `npm run build:single` genera `dist/kurotoshi.html`, listo para compartir.
 
-## Estructura
-```
-index.html              Todo el juego (HTML + CSS + JS en un solo archivo)
-AGENTS.md               Contexto para agentes de IA / IDEs (léelo primero)
-docs/ARQUITECTURA.md    Mapa técnico del código y reglas del juego
-package.json            Scripts para empaquetar el APK
-capacitor.config.json   Configuración de Capacitor (Android)
-.github/workflows/      Publicación automática en GitHub Pages
-```
+## 📱 APK de Android
 
-## Jugar y publicar
-- Local: abre `index.html` o ejecuta `npm run serve`.
-- GitHub Pages: sube el repo, **Settings → Pages → Source: GitHub Actions**. Cada push a `main` publica.
-- Fuentes: usa Google Fonts (Fredoka) con alternativa del sistema si no hay conexión.
-
-## Generar el APK (Android)
 Requisitos: Node.js 18+, Android Studio y JDK 17.
+
 ```bash
 npm install
 npm run android:add     # solo la primera vez
-npm run android:sync    # cada vez que cambies index.html
+npm run android:sync    # cada vez que cambies el juego
 npm run android:open    # Android Studio → Build > Build APK(s)
 ```
-Prueba el audio en el dispositivo: los navegadores/WebView exigen un primer toque del usuario para reproducir sonido.
 
-## Problemas conocidos / por verificar
-- La v0.2 (animaciones de popó/travesura, voces, música, lápida, huevo, reconocimiento de dibujo, logo) no se probó exhaustivamente.
-- El código tiene **definiciones duplicadas** de algunas funciones (`art`, `eggArt`, `mood`, `SIG`, `mv`, `show`) porque las últimas versiones se añadieron sobrescribiendo las anteriores. Funciona porque la última definición gana, pero conviene **consolidar** (ver `AGENTS.md`).
-- El reconocimiento local del dibujo es heurístico: puede equivocarse con dibujos complejos o fondos con sombras.
-- Voces y música son sintetizadas; para calidad profesional conviene grabarlas.
-- La personalización del dibujo cubre colores/forma/orejas/cola/rasgos, no copia el trazo exacto.
+## 🗂️ Estructura
 
-## Hoja de ruta
-1. Consolidar el código (quitar duplicados) y, si se desea, separar en `css/` y `js/`.
-2. Notificaciones locales en el APK (`@capacitor/local-notifications`).
-3. Minijuego de los vasos con animación y más minijuegos.
-4. Monedas y tienda (comida, juguetes, ropa), álbum de kurotoshis y logros.
-5. Modo para padres: límite de tiempo y resumen amable.
-6. Exportar/importar partida (código) o guardado en la nube; varias mascotas.
-7. Accesibilidad: texto grande, modo sin sonido por defecto, alto contraste.
-8. Arte ilustrado por personaje (sprites por partes) y audio grabado.
-9. Versión iOS.
+```
+index.html            Estructura de la página
+css/styles.css        Estilos y animaciones
+js/                   Código del juego, un archivo por responsabilidad
+  config.js           Constantes y datos (etapas, especies, textos)
+  utils.js            Utilidades y color
+  state.js            Estado de la partida, guardado y mensajes
+  sim.js              Simulación y estados de ánimo
+  audio.js            Efectos, voces y música generativa
+  art.js              Personajes, huevo y escena en SVG
+  scan.js             Reconocimiento local del dibujo
+  ui.js               Interfaz, acciones, limpieza y pistas de los anillos
+  games.js            Minijuegos
+  main.js             Arranque y eventos
+assets/               Logo (SVG y PNG)
+LICENSE               Licencia del código (GPL-3.0)
+LICENSE-ASSETS.md     Licencia del arte y los textos (CC BY-NC-ND 4.0)
+tools/build-single.js Une todo en un solo HTML
+tests/smoke.js        Prueba automática de humo
+docs/                 Arquitectura y reglas del juego
+```
+
+Los archivos JS son scripts clásicos que comparten el mismo ámbito global y se cargan **en el orden** de `index.html`; `main.js` va siempre al final.
+
+## 🧪 Desarrollo
+
+```bash
+npm install
+npm test        # construye dist/ y ejecuta la prueba de humo en un DOM simulado
+npm run lint    # revisa errores con ESLint
+npm run format  # formatea con Prettier
+```
+
+Para depurar rápido, en la consola del navegador: `G.age=290` (crece), `G.dig=4` (popó), `G.mis=30` (travesura), `G.hea=0` (lápida).
+Más detalles en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) y [`AGENTS.md`](AGENTS.md).
+
+## ⚠️ Limitaciones conocidas
+- Es un prototipo: las pruebas automáticas cubren la lógica, pero falta probar a fondo el aspecto y el audio en distintos dispositivos.
+- El reconocimiento del dibujo es heurístico y funciona mejor con trazos de color sobre hoja blanca y buena luz.
+- Las voces y la música son sintetizadas; para un resultado profesional conviene grabarlas.
+- Las notificaciones web solo llegan con la pestaña abierta; en el APK se necesita `@capacitor/local-notifications`.
+
+## 🗺️ Hoja de ruta
+- [ ] Más minijuegos y dificultad que se adapte al niño
+- [ ] Notificaciones locales en Android
+- [ ] Monedas, tienda (comida, juguetes, ropa), álbum y logros
+- [ ] Modo para padres (límite de tiempo, resumen amable)
+- [ ] Exportar/importar partida y varias mascotas
+- [ ] Accesibilidad: texto grande, alto contraste
+- [ ] Arte ilustrado por partes y audio grabado
+- [ ] Versión iOS
+
+## 🎨 Créditos
+- Logo y arte: diseño original de Kurotoshi. Tipografía [Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL Open Font License).
+
+## 💖 Dedicatoria
+Kurotoshi está inspirado por y dedicado a **Gaby Vesga**. 💖 Toca el logo dentro del juego para leer su dedicatoria.
+
+## 📄 Licencia
+| Parte | Licencia |
+|---|---|
+| **Código** (`index.html`, `css/`, `js/`, `tools/`, `tests/`) | [GPL‑3.0](LICENSE) |
+| **Logo, personajes, textos y dedicatoria** | [CC BY‑NC‑ND 4.0](LICENSE-ASSETS.md) |
+| **Nombre «Kurotoshi» y su logo como marca** | Todos los derechos reservados |
+
+© 2026 havesga86.

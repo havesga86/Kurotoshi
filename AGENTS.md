@@ -1,40 +1,32 @@
 # AGENTS.md – Contexto para agentes (Kurotoshi)
 
 ## Qué es
-Juego tipo tamagotchi para niños de 5–10 años, en **un solo archivo** `index.html` (HTML + CSS + JS vanilla, sin dependencias ni build). Idioma de la interfaz y de los textos: **español**. Tono: tierno, colorido, sin presionar ni culpar al niño.
+Juego tipo tamagotchi para niños de 5–10 años. HTML + CSS + JS vanilla, **sin build ni dependencias de ejecución**. Idioma de la interfaz: **español**. Tono: tierno, colorido, sin presionar ni culpar al niño.
 
 ## Reglas de producto (no romper)
-- Las estadísticas internas y la personalidad (`G.tr`) **no se muestran como números**; solo ánimo, hambre, salud, limpieza y energía como indicadores visuales/palabras.
-- El crecimiento es acelerado respecto al reloj real; el progreso continúa si se cierra la pestaña (tope ~15 min de catch-up) y la salud no cae bajo un mínimo durante ese catch-up.
-- Mensajes de pérdida/muerte: sin culpar al niño, invitando a empezar de nuevo.
-- Reconocimiento del dibujo: **local**, sin depender de una IA concreta (opcional: IA gratuita externa como mejora, nunca obligatoria). Las fotos no se envían a ningún servidor.
-- Público infantil: nada de anuncios, chat ni enlaces externos; cuidar privacidad.
+- Estadísticas internas y personalidad (`G.tr`) **no se muestran como números**: solo ánimo y anillos/palabras de hambre, salud, limpieza y energía.
+- El crecimiento es acelerado; el progreso continúa si se cierra la pestaña (tope ~15 min) y la salud no cae bajo un mínimo en ese catch-up.
+- Mensajes de pérdida: sin culpar al niño, breves, invitando a empezar de nuevo.
+- Reconocimiento del dibujo **local** (sin IA obligatoria; si se añade una IA gratuita, solo como mejora opcional). Las fotos no se envían a ningún servidor.
+- Público infantil: sin anuncios, chats ni enlaces externos; cuidar la privacidad.
+- Usar solo emojis de amplio soporte (evitar los muy recientes: p. ej. 🫧 se ve como cuadro vacío en algunos dispositivos).
 
-## Mapa del código (dentro de `<script>`)
-- Estado: `G` (mascota), guardado en `localStorage` clave `kurotoshi1` (`save`/`load`). `newEgg(p,name)` crea partida.
-- Simulación: `tick(q)` (cada 2 s de juego), `run()` (catch-up por tiempo transcurrido, intervalo de 2 s). Etapas: `ST`, umbrales `TH`, escalas `SC`.
-- Estado de ánimo: `mood()` devuelve `[palabra, clave]`; claves: ok, happy, sad, sick, sleep, strain, relief, shy, crazy. Estado temporal: `setTmp(k,s)` (p. ej. "relief" tras la popó).
-- Acciones: `act()` (envoltorio con efectos) → `act0()` (lógica); minijuego `cups()`.
-- Render: `draw()` → `draw0()` (chips ocultos, registro, botones) + `hud()` (anillos) + `memorial()` si murió. El escenario solo se re-renderiza cuando cambia `SIG(mv)`.
-- Escena: `scene(mv)`, `grave()` (lápida). Personaje: `art(p,mood,escala)` + `acc()` (accesorios) + `mx()` (mezcla de colores). Huevo: `eggArt(p)`.
-- Parámetros de un kurotoshi `p`: `{name, body, sec, shape: round|tall|wide, ears: none|pointy|round|long|horns, tail: none|short|long|fluffy, ex: none|spots|stripes|wings|antenna|cheeks}`.
-- Dibujo del usuario: `shrink()` (foto → blob/url), `scan(url)` (análisis local), `pas()` (suaviza color), manejador `#mk`.
-- Efectos y audio: `fx()` partículas, `snd()` bips, `vox(k)` voces (`VQ`), `musicStart()` música generativa (`CH`, `PR`, `PE`), `window.MUTE`.
+## Estructura
+`index.html` (markup) · `css/styles.css` · `js/*.js` · `assets/` · `tools/build-single.js` · `tests/smoke.js` · `docs/`.
+Los JS son **scripts clásicos con ámbito global compartido**; el orden de carga está en `index.html` (config → utils → state → sim → audio → art → scan → ui → games → main). `main.js` ejecuta el arranque y conecta eventos, por eso va al final. No usar módulos ES sin actualizar el flujo de build.
 
-## Deuda técnica (haz esto primero)
-Las últimas versiones se añadieron **redefiniendo** funciones (en JS gana la última declaración). Consolidar y eliminar el código muerto:
-- `art`: hay 3 definiciones (original, intermedia y final); `artOld` es código muerto. Dejar solo la última.
-- `eggArt` (3), `mood` (2), `SIG` (2), `mv` (2), `show` (2), `$("#stage").onclick` (varias asignaciones), `$("#mk").onclick` (2) y `$("#bell").onclick` (2).
-- `act` se renombró a `act0` y `draw` a `draw0`; unificar si se prefiere.
-- Un posible parche inútil dentro de `scan()` (`ds(cs[0],cs[0])==0&&body==sec`) puede eliminarse.
-- Después: separar en `css/` y `js/` (módulos) manteniendo que funcione sin build, o añadir Vite si se desea.
+## Mapa del código
+- `state.js`: `G` (mascota), `save/load` (localStorage `kurotoshi1`), `newEgg`, `say`.
+- `sim.js`: `tick(q)` (2 s de juego), `run()` (catch-up), `mood()` → `[palabra, clave]` (ok, happy, sad, sick, sleep, strain, relief, shy, crazy), `setTmp`.
+- `art.js`: `art(p,mood,escala)`, `acc`, `eggArt`, `scene`, `grave`, `tufts`, `shw` (ancho de la sombra). Las sombras son un `div.shd` aparte del SVG para que no se muevan con el personaje.
+- `ui.js`: `draw()` → `draw0()` + `hud()` (o `memorial()` si murió, idempotente para que no parpadee). `act()` → `act0()`; limpiar popó pasa por `cleanPoop()` (la animación ocurre sobre la popó, no sobre el kuro). `ringTip()` muestra un texto breve al tocar un anillo, el nombre o la barra de crecimiento (`data-k`); no hay textos de estadísticas fijos en pantalla (la altura es limitada). `fx()` partículas, `cups()` minijuego, `SIG()` firma para no re-renderizar el escenario sin necesidad.
+- `games.js`: `games()` (menú), `gStar`, `gCups`, `gSimon`, `gameEnd`; cada juego usa un token (`GA.id`) para poder cancelarse sin dejar bucles vivos. El kuro participa dibujado con `art()`.
+- `audio.js`: `snd`, `vox`, `musicStart` (música generativa), `window.MUTE`.
+- `scan.js`: `shrink`, `scan(url)` → parámetros del kurotoshi.
+- Parámetros `p`: `{name, body, sec, shape: round|tall|wide, ears: none|pointy|round|long|horns, tail: none|short|long|fluffy, ex: none|spots|stripes|wings|antenna|cheeks}`.
 
-## Cómo probar
-Abrir `index.html` en el navegador (o `npm run serve`). Para acelerar pruebas: en la consola, `G.age=290` (pasa a niño), `G.hun=5`, `G.dig=4` (probar popó), `G.mis=30` (travesura), `G.hea=0` (lápida), `G.poop=2`.
-Revisar especialmente: caras de popó/alivio/apenado, travesura, lápida, huevo en las 4 fases, voces, música, escáner de dibujo, botones del encabezado (🔊 🔄 🔔).
+## Flujo de trabajo
+`npm install` · `npm test` (construye `dist/` y corre la prueba de humo) · `npm run lint` · `npm run format`. Antes de entregar cambios: correr test y lint.
 
-## Convenciones
-- Sin dependencias externas salvo la fuente de Google (con alternativa).
-- Soportar modo claro/oscuro con variables CSS en `:root` (ya hay tokens).
-- Respetar `prefers-reduced-motion` donde sea posible.
-- Todo texto visible en español; comillas y apóstrofos tipográficos en textos.
+## Pendiente sugerido
+Ver la hoja de ruta del README. Mejoras técnicas: renombrar `draw0`/`act0` a nombres descriptivos, convertir en módulos ES con Vite si el proyecto crece, y probar el aspecto en dispositivos reales (no hay pruebas visuales automáticas).
