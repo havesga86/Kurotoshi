@@ -32,7 +32,8 @@ Eliges un huevo, esperas a que nazca y conviertes a tu **kurotoshi** en un compa
 | 🎨 **Dibuja tu Kurotoshi** | Análisis de imagen local, sin IA externa: colores, forma, orejas, cola y rasgos. La foto no sale del dispositivo. |
 | 🎮 **Minijuegos** | Atrapa estrellas (el kuro se mueve con tu dedo), Los vasitos (con mezcla animada) y Canta conmigo (el kuro canta la melodía que repites). |
 | 🔊 **Sonido** | Voces tiernas sintetizadas que cambian con la edad y música de fondo generativa que casi no se repite. |
-| 🌿 **Mundo vivo** | Día y noche, paralaje, pasto que se mece, luciérnagas y elementos tocables. |
+| 🌿 **Mundo vivo** | Fondo suave de puntitos de colores que suben, día y noche, paralaje, pasto que se mece y elementos tocables. |
+| 📱🖥️ **Adaptable** | Móvil, tablet y PC, en vertical y horizontal: en pantallas anchas el escenario queda a la izquierda y los controles a la derecha. |
 | 🪦 **Despedida amable** | Una lápida con su nombre y su imagen, y un mensaje que no culpa al niño. |
 | 🔔 **Avisos** | Notificaciones suaves que dicen la causa, sin presionar. |
 

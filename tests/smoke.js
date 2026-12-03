@@ -1,6 +1,7 @@
 const {JSDOM,VirtualConsole}=require('jsdom'),fs=require('fs');
+const html=fs.readFileSync('dist/kurotoshi.html','utf8');
 const vc=new VirtualConsole();vc.on('jsdomError',e=>console.log('ERROR PAGINA:',e.message.slice(0,200)));
-const dom=new JSDOM(fs.readFileSync('dist/kurotoshi.html','utf8'),{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',virtualConsole:vc});
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',virtualConsole:vc});
 const w=dom.window;
 const t=(n,code)=>{try{console.log('OK  ',n,w.eval(code)??'')}catch(e){console.log('FALLA',n,e&&e.message||e)}};
 t('arranque','!!document.querySelector("#sp button")');
@@ -19,4 +20,6 @@ t('tooltip al tocar el nombre','(()=>{draw();ringTip(document.querySelector(".nm
 t('dedicatoria al tocar el logo','(()=>{document.querySelector(".lg").click();const m=document.getElementById("modal");return "visible="+!m.hidden+" gaby="+m.textContent.includes("Gaby Vesga")})()');
 t('sin textos de stats','!document.getElementById("ch")&&!document.getElementById("inf")');
 t('limpiar popo: animacion','(()=>{G.poop=2;G.dig=0;draw();act("clean");return "escoba="+!!document.querySelector(".broom")+" popo.sw="+document.querySelectorAll(".poop.sw").length+" busy="+busy+" poop="+G.poop})()');
-setTimeout(()=>{t('popo limpiada tras la animacion','"poop="+G.poop+" busy="+busy+" escoba="+!!document.querySelector(".broom")');process.exit(0)},1800);
+setTimeout(()=>{t('popo limpiada tras la animacion','"poop="+G.poop+" busy="+busy+" escoba="+!!document.querySelector(".broom")');const seed=(()=>{w.eval("newEgg(SP[2],'Luna');G.stage=3;G.age=900;G.dead=true;save()");return w.localStorage.getItem('kurotoshi1')})();
+const d2=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/',virtualConsole:vc,beforeParse(win){win.localStorage.setItem('kurotoshi1',seed)}});
+setTimeout(()=>{const ok=!!d2.window.document.querySelector('#hud .mem');console.log(ok?'OK  ':'FALLA','mensaje de despedida al cargar una partida ya terminada');process.exit(0)},300)},1800);

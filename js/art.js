@@ -127,6 +127,8 @@ function eggArt(p) {
 function shw() {
   const st = $("#stage"),
     s = Math.min(st.clientWidth || 416, (st.clientHeight || 300) - 30) / 200;
+  st.style.setProperty("--sw", (st.clientWidth || 416) + "px");
+  st.style.setProperty("--k", Math.min(1.7, Math.max(1, Math.min((st.clientWidth || 416) / 416, (st.clientHeight || 300) / 300))));
   if (G.stage == 0) return Math.round(89 * s);
   const sx = { round: 1, tall: 0.88, wide: 1.12 }[G.p.shape] || 1;
   return Math.round(105 * sx * SC[G.stage] * s);

@@ -198,13 +198,8 @@ function act(a) {
 }
 
 function hud() {
-  let h = $("#hud");
-  if (h) h.dataset.d = "";
-  if (!h) {
-    h = document.createElement("div");
-    h.id = "hud";
-    $("#stage").before(h);
-  }
+  const h = hudEl();
+  h.dataset.d = "";
   const mw = mood()[0],
     s = G.stage,
     pr = s == 0 ? G.age / 20 : s >= 4 ? 1 : (G.age - TH[s - 1]) / (TH[s] - TH[s - 1]);
@@ -273,7 +268,7 @@ function tip() {
 }
 
 function memorial() {
-  const h = $("#hud");
+  const h = hudEl();
   if (h.dataset.d === "1") return;
   h.dataset.d = "1";
   const n = G.name.replace(/</g, "&lt;");
@@ -346,4 +341,14 @@ function about() {
     <p class="ab-s">— Papá</p></div><button class="p" id="abx" style="padding:8px 22px;margin-top:8px">Cerrar</button>`,
   );
   $("#abx").onclick = () => (m.hidden = true);
+}
+
+function hudEl() {
+  let h = $("#hud");
+  if (!h) {
+    h = document.createElement("div");
+    h.id = "hud";
+    $("#stage").before(h);
+  }
+  return h;
 }
